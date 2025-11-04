@@ -199,9 +199,10 @@ class Game {
         if (this.keys['d'] || this.keys['arrowright']) dx += 1;
         
         // Normalize diagonal movement
+        const DIAGONAL_FACTOR = Math.SQRT1_2; // 1/sqrt(2) ≈ 0.707
         if (dx !== 0 && dy !== 0) {
-            dx *= 0.707;
-            dy *= 0.707;
+            dx *= DIAGONAL_FACTOR;
+            dy *= DIAGONAL_FACTOR;
         }
         
         this.player.move(dx * CONFIG.PLAYER_SPEED, dy * CONFIG.PLAYER_SPEED);
@@ -294,7 +295,7 @@ class Game {
     }
     
     isInMapBounds(x, y) {
-        return x >= 0 && x <= CONFIG.MAP_WIDTH && y >= 0 && y <= CONFIG.MAP_HEIGHT;
+        return x >= 0 && x < CONFIG.MAP_WIDTH && y >= 0 && y < CONFIG.MAP_HEIGHT;
     }
     
     createParticles(x, y, color, count) {
@@ -342,9 +343,13 @@ class Game {
         const starDensity = 0.0005;
         const visibleStars = Math.floor(this.canvas.width * this.canvas.height * starDensity);
         
+        // Prime numbers for pseudo-random star distribution
+        const STAR_OFFSET_X = 137.5;
+        const STAR_OFFSET_Y = 217.3;
+        
         for (let i = 0; i < visibleStars; i++) {
-            const x = (this.camera.x * 0.5 + i * 137.5) % CONFIG.MAP_WIDTH;
-            const y = (this.camera.y * 0.5 + i * 217.3) % CONFIG.MAP_HEIGHT;
+            const x = (this.camera.x * 0.5 + i * STAR_OFFSET_X) % CONFIG.MAP_WIDTH;
+            const y = (this.camera.y * 0.5 + i * STAR_OFFSET_Y) % CONFIG.MAP_HEIGHT;
             
             const screenX = x - this.camera.x;
             const screenY = y - this.camera.y;
