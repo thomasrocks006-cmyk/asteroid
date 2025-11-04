@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asteroid Shooter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-overlay">
+            <div id="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Health:</span>
+                    <div id="health-bar">
+                        <div id="health-fill"></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Weapon:</span>
+                    <span id="current-weapon">Laser</span>
+                </div>
+            </div>
+            <div id="weapons-panel">
+                <div class="weapon-button active" data-weapon="0">
+                    <span>1</span> Laser
+                </div>
+                <div class="weapon-button" data-weapon="1">
+                    <span>2</span> Spread
+                </div>
+                <div class="weapon-button" data-weapon="2">
+                    <span>3</span> Missile
+                </div>
+            </div>
+            <div id="controls-info">
+                <p><strong>Controls:</strong></p>
+                <p>WASD/Arrows - Move | Mouse - Aim | Click - Shoot | 1/2/3 - Change Weapon</p>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div id="game-over" class="hidden">
+            <h1>Game Over!</h1>
+            <p>Final Score: <span id="final-score">0</span></p>
+            <button id="restart-button">Play Again</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

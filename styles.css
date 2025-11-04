@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    overflow: hidden;
+    color: #fff;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    background: #000;
+    cursor: crosshair;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 10;
+    padding: 20px;
+}
+
+#stats {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    padding: 15px;
+    display: inline-block;
+    min-width: 300px;
+}
+
+.stat-item {
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    font-weight: bold;
+    color: #00ff00;
+    min-width: 80px;
+}
+
+#score {
+    font-size: 24px;
+    color: #ffff00;
+    font-weight: bold;
+}
+
+#health-bar {
+    flex: 1;
+    height: 20px;
+    background: #333;
+    border: 2px solid #00ff00;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #00cc00);
+    width: 100%;
+    transition: width 0.3s;
+}
+
+#current-weapon {
+    color: #00ffff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#weapons-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    padding: 15px;
+    pointer-events: all;
+}
+
+.weapon-button {
+    padding: 10px 15px;
+    margin: 5px 0;
+    background: rgba(50, 50, 50, 0.8);
+    border: 2px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #aaa;
+}
+
+.weapon-button:hover {
+    background: rgba(70, 70, 70, 0.9);
+    border-color: #00ff00;
+}
+
+.weapon-button.active {
+    background: rgba(0, 255, 0, 0.3);
+    border-color: #00ff00;
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.weapon-button span {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+.weapon-button.active span {
+    background: #00ff00;
+    color: #000;
+}
+
+#controls-info {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+#controls-info p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #aaa;
+}
+
+#controls-info strong {
+    color: #00ff00;
+}
+
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    border: 3px solid #ff0000;
+    border-radius: 12px;
+    padding: 40px 60px;
+    text-align: center;
+    z-index: 100;
+}
+
+#game-over h1 {
+    color: #ff0000;
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+#game-over p {
+    font-size: 24px;
+    margin: 20px 0;
+    color: #fff;
+}
+
+#final-score {
+    color: #ffff00;
+    font-weight: bold;
+    font-size: 32px;
+}
+
+#restart-button {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 20px;
+    background: #00ff00;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+#restart-button:hover {
+    background: #00cc00;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none !important;
+}
